@@ -635,7 +635,7 @@
     }
 
     function initFaceModels() {
-      if (!FACE_CHECK_ENABLED) return Promise.resolve();
+      if (!FACE_CHECK_ENABLED || faceReady) return Promise.resolve();
       if (faceLoading) return faceLoading;
       setFaceStatus('loading');
       faceLoading = loadScriptOnce(FACE_LIB_URL)
